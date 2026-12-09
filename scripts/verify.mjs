@@ -49,6 +49,48 @@ const phyExam = buildOfflineLesson('physics', 'exam', DEMO_TOPICS[1].original);
 check('physics/exam: has ½μ₀n²I²', /½μ₀n²I²/.test(phyExam.simplified));
 check('personas give distinct simplifications (alcohol)', new Set(PERSONAS.map((p) => buildOfflineLesson('alcohol', p.id, '').simplified)).size === 4);
 
+// ---- 1b. Whiteboard bounds: every demo step fits inside the 760x460 canvas ----
+// Width estimate is deliberately conservative (0.55 x size per char, system-ui
+// averages ~0.5); the headless mobile screenshot is the precise check.
+const W_EST = (text, size) => text.length * 0.55 * (size || 18);
+function stepsInBounds(steps) {
+  for (const s of steps) {
+    if (s.t === 'label') {
+      const w = W_EST(s.text, s.size);
+      const left = s.a === 'c' ? s.x - w / 2 : s.x;
+      const right = s.a === 'c' ? s.x + w / 2 : s.x + w;
+      if (left < 4 || right > 756 || s.y < 12 || s.y > 452) return `label "${s.text}" @(${s.x},${s.y})`;
+    } else if (s.t === 'circle') {
+      if (s.x - s.r < 4 || s.x + s.r > 756 || s.y - s.r < 4 || s.y + s.r > 456) return `circle @(${s.x},${s.y}) r${s.r}`;
+    } else if (s.t === 'rect') {
+      if (s.x < 4 || s.x + s.w > 756 || s.y < 4 || s.y + s.h > 456) return `rect @(${s.x},${s.y})`;
+    } else if (s.t === 'arrow' || s.t === 'line') {
+      if (Math.min(s.x1, s.x2) < 4 || Math.max(s.x1, s.x2) > 756 || Math.min(s.y1, s.y2) < 4 || Math.max(s.y1, s.y2) > 456) return `${s.t} out of bounds`;
+    } else if (s.t === 'coil') {
+      if (s.x < 4 || s.x + s.w > 756 || s.y < 4 || s.y + s.h > 456) return 'coil out of bounds';
+    } else if (s.t === 'stick') {
+      const sc = s.s || 1;
+      if (s.x - 18 * sc < 4 || s.x + 18 * sc > 756 || s.y - 46 * sc < 4 || s.y + 44 * sc > 456) return 'stick out of bounds';
+    } else if (s.t === 'drop') {
+      const sc = s.s || 1;
+      if (s.x - 16 * sc < 4 || s.x + 16 * sc > 756 || s.y - 22 * sc < 4 || s.y + 24 * sc > 456) return 'drop out of bounds';
+    }
+  }
+  return null;
+}
+for (const topic of DEMO_TOPICS) {
+  for (const p of PERSONAS) {
+    const l = buildOfflineLesson(topic.id, p.id, topic.original);
+    const bad = stepsInBounds(l.steps);
+    check(`${topic.id}/${p.id}: all whiteboard steps inside 760x460`, bad === null, bad || '');
+  }
+}
+{
+  const g = buildOfflineLesson(null, 'simple', 'Photosynthesis is the process by which green plants convert sunlight, water and carbon dioxide into glucose and oxygen using chlorophyll in the chloroplasts.');
+  const bad = stepsInBounds(g.steps);
+  check('generic: all whiteboard steps inside 760x460', bad === null, bad || '');
+}
+
 // ---- 2. Generic fallback for arbitrary pasted text ----
 const gen = buildOfflineLesson(null, 'simple', 'Photosynthesis is the process by which green plants convert sunlight, water and carbon dioxide into glucose and oxygen using chlorophyll in the chloroplasts.');
 check('generic: simplified non-empty', gen.simplified.length > 50);

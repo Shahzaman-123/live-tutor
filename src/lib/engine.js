@@ -54,7 +54,7 @@ const ALCOHOL_LESSONS = {
       { t: 'label', x: 60, y: 300, text: 'You drink', size: 20 },
       { t: 'arrow', x1: 150, y1: 180, x2: 250, y2: 180 },
       { t: 'circle', x: 330, y: 180, r: 62 },
-      { t: 'label', x: 285, y: 175, text: 'LIVER', size: 22 },
+      { t: 'label', x: 300, y: 175, text: 'LIVER', size: 22 },
       { t: 'label', x: 280, y: 205, text: 'the body guard', size: 14 },
       { t: 'label', x: 420, y: 120, text: 'Step 1: smash alcohol', size: 18 },
       { t: 'label', x: 420, y: 150, text: '→ acetaldehyde', size: 18 },
@@ -89,7 +89,7 @@ const ALCOHOL_LESSONS = {
       { t: 'label', x: 55, y: 300, text: 'You drink a juice', size: 18 },
       { t: 'arrow', x1: 150, y1: 180, x2: 250, y2: 180 },
       { t: 'rect', x: 260, y: 120, w: 150, h: 120 },
-      { t: 'label', x: 285, y: 175, text: 'LIVER', size: 22 },
+      { t: 'label', x: 306, y: 175, text: 'LIVER', size: 22 },
       { t: 'label', x: 275, y: 205, text: 'cleaning factory', size: 15 },
       { t: 'label', x: 440, y: 120, text: '1. Alcohol in', size: 18 },
       { t: 'label', x: 440, y: 150, text: '2. Yucky acetaldehyde', size: 18 },
@@ -121,17 +121,17 @@ const ALCOHOL_LESSONS = {
       { t: 'circle', x: 130, y: 180, r: 55 },
       { t: 'label', x: 95, y: 175, text: 'Ethanol', size: 18 },
       { t: 'arrow', x1: 195, y1: 180, x2: 275, y2: 180 },
-      { t: 'label', x: 285, y: 150, text: 'ADH enzyme', size: 16 },
+      { t: 'label', x: 235, y: 150, text: 'ADH enzyme', size: 15, a: 'c' },
       { t: 'circle', x: 360, y: 180, r: 55 },
-      { t: 'label', x: 305, y: 175, text: 'Acetaldehyde', size: 15 },
-      { t: 'label', x: 320, y: 205, text: 'TOXIC', size: 15 },
+      { t: 'label', x: 313, y: 175, text: 'Acetaldehyde', size: 15 },
+      { t: 'label', x: 340, y: 205, text: 'TOXIC', size: 15 },
       { t: 'arrow', x1: 425, y1: 180, x2: 505, y2: 180 },
-      { t: 'label', x: 515, y: 150, text: 'ALDH enzyme', size: 16 },
+      { t: 'label', x: 465, y: 150, text: 'ALDH enzyme', size: 15, a: 'c' },
       { t: 'circle', x: 590, y: 180, r: 55 },
       { t: 'label', x: 560, y: 175, text: 'Acetate', size: 18 },
-      { t: 'label', x: 555, y: 205, text: 'SAFE', size: 15 },
+      { t: 'label', x: 574, y: 205, text: 'SAFE', size: 15 },
       { t: 'arrow', x1: 590, y1: 245, x2: 590, y2: 300 },
-      { t: 'label', x: 480, y: 340, text: 'Burned → CO₂ (breathed out) + H₂O (urine)', size: 17 },
+      { t: 'label', x: 380, y: 340, text: 'Burned → CO₂ (breathed out) + H₂O (urine)', size: 17, a: 'c' },
     ],
     flashcards: [
       { front: 'Which organ metabolizes ethanol?', back: 'The liver.' },
@@ -309,12 +309,12 @@ function genericSteps(text) {
   return [
     { t: 'label', x: 40, y: 70, text: 'Your topic, step by step', size: 22 },
     { t: 'rect', x: 60, y: 110, w: 280, h: 90 },
-    { t: 'label', x: 80, y: 150, text: first.slice(0, 34), size: 18 },
+    { t: 'label', x: 80, y: 150, text: first.slice(0, 26), size: 18 },
     { t: 'label', x: 80, y: 180, text: 'the starting idea', size: 15 },
     { t: 'arrow', x1: 360, y1: 155, x2: 450, y2: 155 },
     { t: 'circle', x: 520, y: 155, r: 55 },
-    { t: 'label', x: 485, y: 150, text: 'Think', size: 18 },
-    { t: 'label', x: 470, y: 180, text: 'it through', size: 15 },
+    { t: 'label', x: 496, y: 150, text: 'Think', size: 18 },
+    { t: 'label', x: 481, y: 180, text: 'it through', size: 15 },
     { t: 'arrow', x1: 520, y1: 220, x2: 520, y2: 280 },
     { t: 'label', x: 380, y: 320, text: 'Break it into small pieces', size: 18 },
     { t: 'label', x: 380, y: 355, text: 'Then test yourself below', size: 18 },
@@ -376,7 +376,9 @@ export function buildGroqRequest(apiKey, text, personaId) {
     'Reply with JSON ONLY, no markdown fences, in exactly this shape: ' +
     '{"simplified": "plain-text explanation, paragraphs separated by blank lines", ' +
     '"steps": [{"t":"label","x":40,"y":70,"text":"...","size":20}, ...] ' +
-    'drawing steps on a 760x460 canvas using only these step types: label {t,x,y,text,size}, circle {t,x,y,r}, rect {t,x,y,w,h}, arrow {t,x1,y1,x2,y2}, line {t,x1,y1,x2,y2}, stick {t,x,y,s}, coil {t,x,y,w,h}, drop {t,x,y,s}. 6 to 16 steps, in draw order. ' +
+    'drawing steps on a 760x460 canvas using only these step types: label {t,x,y,text,size}, circle {t,x,y,r}, rect {t,x,y,w,h}, arrow {t,x1,y1,x2,y2}, line {t,x1,y1,x2,y2}, stick {t,x,y,s}, coil {t,x,y,w,h}, drop {t,x,y,s}. ' +
+    'Keep EVERY step fully inside the 760x460 canvas (labels: x + text width <= 756, y between 12 and 452; never let text cross a circle or rect edge). ' +
+    'A label may add "a":"c" to center its text on x (use it for labels above arrows). 6 to 16 steps, in draw order. ' +
     '"flashcards": [{"front":"...","back":"..."}] (4-5 cards), ' +
     '"quiz": [{"q":"...","options":["a","b","c","d"],"answer":0}] (4 questions, answer = index of the correct option 0-3).}';
   return {

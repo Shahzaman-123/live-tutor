@@ -11,9 +11,28 @@ export function drawStep(ctx, step) {
   ctx.font = `${step.size || 18}px system-ui, sans-serif`;
   const s = step.s || 1;
   switch (step.t) {
-    case 'label':
-      ctx.fillText(step.text, step.x, step.y);
+    case 'label': {
+      // Labels are left-aligned at x by default; step.a === 'c' centers the
+      // text on x (used for labels above arrows). Safety net: measure the
+      // text and clamp it inside the canvas so no label can be clipped or
+      // overlap the edge — this also protects Groq-generated steps.
+      const size = step.size || 18;
+      ctx.font = `${size}px system-ui, sans-serif`;
+      const w = ctx.measureText(step.text).width;
+      let x = step.x;
+      let y = step.y;
+      if (step.a === 'c') {
+        ctx.textAlign = 'center';
+        x = Math.min(Math.max(x, 4 + w / 2), 756 - w / 2);
+      } else {
+        if (x + w > 756) x = 756 - w;
+        if (x < 4) x = 4;
+      }
+      if (y < size) y = size;
+      if (y > 452) y = 452;
+      ctx.fillText(step.text, x, y);
       break;
+    }
     case 'circle':
       ctx.beginPath();
       ctx.arc(step.x, step.y, step.r, 0, Math.PI * 2);
