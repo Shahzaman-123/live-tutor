@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f2;
+  --color-amber-brand: #f59e0b;
+  --color-ink: #1f2937;
+}
+
+body {
+  background-color: #faf8f2;
+  color: #1f2937;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.btn-primary {
+  border-radius: 0.5rem;
+  background-color: #f59e0b;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+}
+.btn-primary:hover { background-color: #d97706; }
+.btn-primary:disabled { opacity: 0.5; }
+
+.btn-secondary {
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+}
+.btn-secondary:hover { border-color: #f59e0b; }
+.btn-secondary:disabled { opacity: 0.5; }
+
+/* ---------- Print: only the session export prints ---------- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+  }
+  .no-print { display: none !important; }
+}
